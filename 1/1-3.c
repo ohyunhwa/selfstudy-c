@@ -1,20 +1,14 @@
-/* volatile 예제 */
+/* 
+    1. 비트 연산 예제 
+        (3) 1U << 3 의 값은 10진수로 출력
+*/
 
-#include <stdio.h>
+#include  <stdio.h>
 
-typedef struct {
-    volatile unsigned int flags;    // 매번 실제로 읽고 쓰기
-} Cell;
-
-int main(void)
+int main(void) 
 {
-    Cell cell = { 0 };
+    unsigned int reg = 0;
 
-    cell.flags |= (1U << 2);
-    printf("%u\n", cell.flags);     // 4
-
-    cell.flags &= ~(1U << 2);
-    printf("%u\n", cell.flags);     // 0
-
-    return 0;
+    reg |= (1U << 3);
+    printf("%u\n", reg);
 }

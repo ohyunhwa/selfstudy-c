@@ -1,20 +1,32 @@
-/* 구조체 예제 */
+/*  
+    1. 비트 연산 예제 
+        (2) 0101 | 0010 의 결과  
+*/
 
 #include <stdio.h>
 
-typedef struct {
-    unsigned int flags;             // 비트 묶음
-} Cell;
-
-int main(void)
+void print_bin4(unsigned int v)
 {
-    Cell cell = { 0 };
-
-    cell.flags |= (1U << 2);        // 구조체 안의 2번 비트 켜기
-    printf("%u\n", cell.flags);     // 4
-
-    cell.flags &= ~(1U << 2);       // 끄기
-    printf("%u\n", cell.flags);     // 0
-
-    return 0;
+    for (int i = 3; i >= 0; i--)
+        printf("%u", (v >> i) & 1U);
+    printf("\n");
 }
+
+int main(void) 
+{
+    unsigned int reg1 = 0;
+    
+    reg1 |= (1U << 0);
+    reg1 |= (1U << 2);
+    //printf("%u\n", reg1);
+    print_bin4(reg1);
+
+    unsigned int reg2 = 0;
+
+    reg2 |= (1U << 1);
+    //printf("%u\n", reg2);
+    print_bin4(reg2);
+
+    print_bin4(reg1 | reg2);
+}
+
