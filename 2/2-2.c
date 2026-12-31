@@ -7,11 +7,12 @@
 #include <stdio.h>
 
 typedef struct {
-    unsigned int x, y;
+    unsigned int x;
+    unsigned int y;
 } Point;
 
 int main(void) 
 {
-    Point p = { 10, 20};
+    Point p = { 10, 20 };
     printf("%u\n", p.y);
 }
